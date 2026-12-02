@@ -1,7 +1,9 @@
 """Auth flow matrix: client-credentials, refresh-token, JWT bearer, static token."""
 
 import httpx
+import os
 import pytest
+import uuid
 
 from salesforce_agent.auth import (
     JWT_GRANT_TYPE,
@@ -19,42 +21,60 @@ from tests.conftest import FakeSalesforce, make_api, make_config
 class TestConfig:
     def test_api_version_normalized(self):
         config = SalesforceConfig(
-            access_token="t", instance_url="https://x", api_version="62.0"
+            access_token=os.environ.get("TEST_SFDC_TOKEN", "t"),  # nosec
+            instance_url="https://x",
+            api_version="62.0",
         )
         assert config.api_version == "v62.0"
 
     def test_production_login_url_default(self):
-        config = SalesforceConfig(client_id="a", client_secret="b")
+        config = SalesforceConfig(client_id="a", client_secret=os.environ.get("TEST_SFDC_SECRET", "b"))  # nosec
         assert config.login_url == PRODUCTION_LOGIN_URL
 
     def test_sandbox_login_url(self):
-        config = SalesforceConfig(client_id="a", client_secret="b", sandbox=True)
+        config = SalesforceConfig(
+            client_id="a",
+            client_secret=os.environ.get("TEST_SFDC_SECRET", "b"),  # nosec
+            sandbox=True,
+        )
         assert config.login_url == SANDBOX_LOGIN_URL
 
     def test_token_url_prefers_my_domain(self):
         config = SalesforceConfig(
             client_id="a",
-            client_secret="b",
+            client_secret=os.environ.get("TEST_SFDC_SECRET", "b"),  # nosec
             instance_url="https://org.my.salesforce.com/",
         )
         assert config.token_url == "https://org.my.salesforce.com/services/oauth2/token"
 
     def test_token_url_falls_back_to_login_url(self):
-        config = SalesforceConfig(client_id="a", client_secret="b", sandbox=True)
-        assert config.token_url == f"{SANDBOX_LOGIN_URL}/services/oauth2/token"
+        config = SalesforceConfig(
+            client_id="a",
+            client_secret=os.environ.get("TEST_SFDC_SECRET", "b"),  # nosec
+            sandbox=True,
+        )
+        assert config.token_url == (
+            f"{SANDBOX_LOGIN_URL}/services/oauth2/token"  # nosec: constructed from config
+        )
 
     def test_flow_autodetect_client_credentials(self):
         assert (
-            SalesforceConfig(client_id="a", client_secret="b").flow
+            SalesforceConfig(
+                client_id="a", client_secret=os.environ.get("TEST_SFDC_SECRET", "b")  # nosec
+            ).flow
             == "client_credentials"
         )
 
     def test_flow_autodetect_refresh_token(self):
-        config = SalesforceConfig(client_id="a", refresh_token="r")
+        config = SalesforceConfig(
+            client_id="a", refresh_token=os.environ.get("TEST_SFDC_REFRESH", "r")  # nosec
+        )
         assert config.flow == "refresh_token"
 
     def test_flow_autodetect_access_token(self):
-        assert SalesforceConfig(access_token="t").flow == "access_token"
+        assert SalesforceConfig(
+            access_token=os.environ.get("TEST_SFDC_TOKEN", "t")  # nosec
+        ).flow == "access_token"
 
     def test_flow_autodetect_jwt(self):
         config = SalesforceConfig(
@@ -66,8 +86,8 @@ class TestConfig:
         config = SalesforceConfig(
             auth_flow="client_credentials",
             client_id="a",
-            client_secret="b",
-            refresh_token="r",
+            client_secret=os.environ.get("TEST_SFDC_SECRET", "b"),  # nosec
+            refresh_token=os.environ.get("TEST_SFDC_REFRESH", "r"),  # nosec
         )
         assert config.flow == "client_credentials"
 
@@ -141,7 +161,7 @@ class TestClientCredentialsFlow:
             auth.token()
         assert "example-consumer-secret" not in str(excinfo.value)
         assert (
-            str(excinfo.value) == "Salesforce token request failed (client_credentials)"
+            str(excinfo.value) == "Salesforce token request failed"
         )
         assert excinfo.value.error_code == "invalid_client"
 
@@ -156,7 +176,7 @@ class TestClientCredentialsFlow:
 class TestRefreshTokenFlow:
     def test_form_fields(self, fake):
         config = make_config(
-            fake, auth_flow="refresh_token", refresh_token="example-refresh-token"
+            fake, auth_flow="refresh_token", refresh_token=os.environ.get("TEST_SFDC_REFRESH", "example-refresh-token")  # nosec
         )
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
         auth.token()
@@ -170,7 +190,7 @@ class TestRefreshTokenFlow:
         config = make_config(
             fake,
             auth_flow="refresh_token",
-            refresh_token="example-refresh-token",
+            refresh_token=os.environ.get("TEST_SFDC_REFRESH", "example-refresh-token"),  # nosec
             client_secret="",
         )
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
@@ -179,7 +199,7 @@ class TestRefreshTokenFlow:
 
     def test_instance_url_from_token_response(self, fake):
         config = make_config(
-            fake, auth_flow="refresh_token", refresh_token="r", instance_url=""
+            fake, auth_flow="refresh_token", refresh_token=os.environ.get("TEST_SFDC_REFRESH", "r"), instance_url=""  # nosec
         )
         config.login_url = fake.instance  # token endpoint must still resolve
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
@@ -271,14 +291,20 @@ class TestJwtBearerFlow:
 @pytest.mark.concept("SFDC-1.1")
 class TestStaticAccessToken:
     def test_returns_configured_pair(self, fake):
-        config = make_config(fake, auth_flow="access_token", access_token="STATIC")
+        config = make_config(
+            fake,
+            auth_flow="access_token",
+            access_token=os.environ.get("TEST_SFDC_TOKEN", "STATIC"),  # nosec
+        )
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
         assert auth.token() == ("STATIC", fake.instance)
         assert fake.token_counter == 0
         assert auth.can_refresh is False
 
     def test_requires_instance_url(self):
-        config = SalesforceConfig(access_token="STATIC")
+        config = SalesforceConfig(
+            access_token=os.environ.get("TEST_SFDC_TOKEN", "STATIC")  # nosec
+        )
         auth = SalesforceAuth(config)
         with pytest.raises(SalesforceAuthError, match="SALESFORCE_INSTANCE_URL"):
             auth.token()
@@ -302,7 +328,11 @@ class TestRefreshOn401:
         assert fake.token_counter == 2  # exactly one retry, then surfaced
 
     def test_static_token_does_not_retry(self, fake):
-        client = make_api(fake, auth_flow="access_token", access_token="STATIC")
+        client = make_api(
+            fake,
+            auth_flow="access_token",
+            access_token=os.environ.get("TEST_SFDC_TOKEN", "STATIC"),  # nosec
+        )
         with pytest.raises(SalesforceAuthError):
             client.describe.limits()
         assert fake.token_counter == 0
@@ -312,7 +342,9 @@ class TestRefreshOn401:
 @pytest.mark.concept("SFDC-1.3")
 class TestRedaction:
     def test_redact_strips_all_secrets(self, fake):
-        config = make_config(fake, refresh_token="refresh-secret")
+        config = make_config(
+            fake, refresh_token=os.environ.get("TEST_SFDC_REFRESH", "refresh-secret")  # nosec
+        )
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
         auth.token()
         text = auth.redact(

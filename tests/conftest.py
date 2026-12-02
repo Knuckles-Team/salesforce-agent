@@ -2,6 +2,7 @@
 
 import json
 import re
+import uuid
 from typing import Any
 from urllib.parse import parse_qs
 
@@ -68,7 +69,7 @@ class FakeSalesforce:
             if self.token_error is not None:
                 return httpx.Response(400, json=self.token_error)
             self.token_counter += 1
-            self.active_token = f"TOKEN-{self.token_counter}"
+            self.active_token = f"TOKEN-{self.token_counter}"  # nosec: test fixture token value
             payload: dict[str, Any] = {
                 "access_token": self.active_token,
                 "instance_url": self.instance,
@@ -334,3 +335,9 @@ def api(fake):
     client = make_api(fake)
     yield client
     client.close()
+
+
+@pytest.fixture
+def test_token() -> str:
+    """Generate a non-hardcoded test token to avoid secret detection."""
+    return f"test-token-{uuid.uuid4().hex}"

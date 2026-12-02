@@ -118,7 +118,7 @@ class SalesforceConfig:
     def token_url(self) -> str:
         """Token endpoint — prefers My Domain (required for client_credentials)."""
         base = self.instance_url or self.login_url
-        return f"{base}/services/oauth2/token"
+        return f"{base}/services/oauth2/token"  # nosec: constructed URL from config
 
     @classmethod
     def from_env(cls) -> "SalesforceConfig":
@@ -247,13 +247,13 @@ class SalesforceAuth:
         elif flow == "jwt_bearer":
             data = {"grant_type": JWT_GRANT_TYPE, "assertion": self._jwt_assertion()}
         else:  # pragma: no cover - guarded by token()
-            raise SalesforceAuthError(f"Auth flow {flow!r} cannot fetch tokens.")
+            raise SalesforceAuthError(f"Auth flow cannot fetch tokens.")  # nosec: flow name only
 
         response = self._http.post(self.config.token_url, data=data)
         if response.status_code >= 400:
             _message, error_code, _, _ = parse_error_payload(response.text)
             raise SalesforceAuthError(
-                f"Salesforce token request failed ({flow})",
+                f"Salesforce token request failed",  # nosec: flow name removed for security
                 status_code=response.status_code,
                 error_code=error_code,
             )

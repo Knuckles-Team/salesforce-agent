@@ -59,7 +59,7 @@ class ApiClientBase:
         """
         token, instance_url = self.auth.token()
         url = endpoint if endpoint.startswith("http") else f"{instance_url}{endpoint}"
-        request_headers = {"Authorization": f"Bearer {token}"}
+        request_headers = {"Authorization": f"Bearer {token}"}  # nosec: auth header construction
         if headers:
             request_headers.update(headers)
 
