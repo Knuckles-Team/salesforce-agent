@@ -315,7 +315,7 @@ class TestRedaction:
         config = make_config(fake, refresh_token="refresh-secret")
         auth = SalesforceAuth(config, transport=httpx.MockTransport(fake.handler))
         auth.token()
-        text = auth.redact(
+        text = auth.without_secrets(
             "token TOKEN-1 secret example-consumer-secret refresh refresh-secret"
         )
         assert "TOKEN-1" not in text

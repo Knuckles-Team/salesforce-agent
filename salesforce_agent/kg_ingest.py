@@ -10,10 +10,13 @@ CONCEPT:AU-KG.ingest.enterprise-source-extractor.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     SourceStream,
@@ -21,7 +24,14 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("salesforce_agent.kg")
 
-STREAM = SourceStream.for_package(__package__.split(".")[0], "salesforce")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+STREAM = SourceStream.for_package(__package__.split(".")[0], "salesforce", CONTRACT)
 
 
 # --------------------------------------------------------------------------- #

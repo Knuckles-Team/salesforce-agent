@@ -86,7 +86,7 @@ class ApiClientBase:
 
         if response.status_code >= 400:
             raise map_response_error(
-                response.status_code, response.text, redact=self.auth.redact
+                response.status_code, response.text, redact=self.auth.without_secrets
             )
         return response
 

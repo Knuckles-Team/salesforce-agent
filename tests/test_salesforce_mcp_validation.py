@@ -6,6 +6,7 @@ from unittest.mock import patch
 import pytest
 from fastmcp import Client
 from scion_sdk.connector import build_server
+from scion_sdk.mcp.call_context import APPROVAL_META_KEY, ToolContextMiddleware
 
 import salesforce_agent.mcp.mcp_salesforce as tools_module
 import salesforce_agent.mcp_server as server_module
@@ -74,9 +75,22 @@ def server(fake, monkeypatch):
     api.close()
 
 
+def _new_session(server) -> None:
+    """Each call opens a fresh client whose request ids restart; the served
+    replay ledger is per session, so a new session starts with an empty one."""
+    for middleware in server.middleware:
+        if isinstance(middleware, ToolContextMiddleware):
+            middleware._ledger.clear()
+
+
 async def call(server, tool: str, params: dict | None = None):
+    _new_session(server)
     async with Client(server) as client:
-        result = await client.call_tool(tool, params or {})
+        # The platform door attaches the approval reference a destructive tool
+        # needs; the connector's own confirmation flow is what these tests drive.
+        result = await client.call_tool(
+            tool, params or {}, meta={APPROVAL_META_KEY: "approval:test"}
+        )
     if getattr(result, "data", None) is not None:
         return result.data
     return json.loads(result.content[0].text)
@@ -225,6 +239,15 @@ class TestDestructiveGatingThroughTools:
         ):
             refused = await call(server, name, arguments)
             assert refused["cancelled"] is True, name
+        assert fake.api_requests == []
+
+    async def test_delete_without_platform_approval_is_refused(self, fake, server):
+        async with Client(server) as client:
+            with pytest.raises(Exception, match="approval_required"):
+                await client.call_tool(
+                    "salesforce_records_delete",
+                    {"sobject": "Account", "record_id": "001A", "confirm": True},
+                )
         assert fake.api_requests == []
 
     async def test_confirmed_delete_runs_on_server(self, fake, server):

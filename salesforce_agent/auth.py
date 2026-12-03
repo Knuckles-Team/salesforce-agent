@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING
 
 import httpx
 from scion_sdk.config import setting
+from scion_sdk.httpsupport import REDACTED, redact_text
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
 from scion_sdk.utilities import to_boolean
@@ -49,7 +50,6 @@ DEFAULT_API_VERSION = "v62.0"
 PRODUCTION_LOGIN_URL = "https://login.salesforce.com"
 SANDBOX_LOGIN_URL = "https://test.salesforce.com"
 JWT_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:jwt-bearer"
-REDACTED = "***REDACTED***"
 
 AUTH_FLOWS = ("client_credentials", "refresh_token", "jwt_bearer", "access_token")
 
@@ -209,18 +209,17 @@ class SalesforceAuth:
         self._access_token = None
         self._expires_at = 0.0
 
-    def redact(self, text: str) -> str:
+    def without_secrets(self, text: str) -> str:
         """Strip every known secret out of ``text`` before it is logged/raised."""
-        secrets = [
-            self._access_token,
-            self.config.access_token,
-            self.config.refresh_token,
-            self.config.client_secret,
-        ]
-        for secret in secrets:
-            if secret:
-                text = text.replace(secret, REDACTED)
-        return text
+        return redact_text(
+            text,
+            (
+                self._access_token,
+                self.config.access_token,
+                self.config.refresh_token,
+                self.config.client_secret,
+            ),
+        )
 
     def close(self) -> None:
         self._http.close()
