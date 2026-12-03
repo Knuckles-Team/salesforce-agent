@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "salesforce-agent"
-version = "2.4.1"
+version = "2.4.2"
 description = "Salesforce REST/SOQL/Bulk API 2.0 connector + MCP Server + A2A Server for Agentic AI!"
 readme = "README.md"
 classifiers = [ "Development Status :: 4 - Beta", "License :: OSI Approved :: MIT License", "Environment :: Console", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3",]
@@ -50,7 +50,7 @@ ignore_missing_imports = true
 check_untyped_defs = true
 
 [dependency-groups]
-dev = [ "pytest-timeout>=2.4.1",]
+dev = [ "pytest-timeout>=2.4.2",]
 
 [tool.setuptools.package-data]
 salesforce_agent = [ "mcp_config.json", "agent_data/**", "prompts/**", "skills/**", "ontology/**", "connectors/**",]
