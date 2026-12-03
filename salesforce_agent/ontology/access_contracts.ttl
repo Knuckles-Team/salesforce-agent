@@ -1,0 +1,15 @@
+@prefix ac: <https://knuckles-team.github.io/ontology/access#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix : <https://knuckles-team.github.io/ontology/connector/salesforce#> .
+@prefix sfa: <https://knuckles-team.github.io/ontology/connector/salesforce-access#> .
+
+sfa:contractAccess a ac:AccessContract ;
+    ac:classIri :Contract ; ac:sourceId "salesforce" ;
+    ac:entity "contract" ; ac:keyField "Id" ; ac:accessKind "mcp_tool" ;
+    ac:operation "salesforce_soql_query" ; ac:parameter "soql" ;
+    ac:recordsPath "records" ; ac:pagination "none" .
+
+sfa:contractStatus a ac:PropertyBinding ;
+    ac:contract sfa:contractAccess ; ac:property core:contractStatus ; ac:field "Status" .
+sfa:contractEnd a ac:PropertyBinding ;
+    ac:contract sfa:contractAccess ; ac:property core:contractEnd ; ac:field "EndDate" .

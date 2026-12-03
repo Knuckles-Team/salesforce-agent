@@ -31,6 +31,11 @@
     rdfs:label "Case" ;
     rdfs:comment "A customer service/support ticket linked to an Account or Contact (sObject Case)." .
 
+:Contract a owl:Class ;
+    rdfs:subClassOf core:CustomerContract ;
+    rdfs:label "Contract" ;
+    rdfs:comment "A customer contract held against an Account (sObject Contract); the contract-to-service link is not carried by Salesforce standard fields." .
+
 :Campaign a owl:Class ;
     rdfs:subClassOf core:Activity ;
     rdfs:label "Campaign" ;
