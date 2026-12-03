@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 from fastmcp import Client
 from scion_sdk.connector import build_server
-from scion_sdk.mcp.call_context import APPROVAL_META_KEY, ToolContextMiddleware
+from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 import salesforce_agent.mcp.mcp_salesforce as tools_module
 import salesforce_agent.mcp_server as server_module
@@ -75,16 +75,7 @@ def server(fake, monkeypatch):
     api.close()
 
 
-def _new_session(server) -> None:
-    """Each call opens a fresh client whose request ids restart; the served
-    replay ledger is per session, so a new session starts with an empty one."""
-    for middleware in server.middleware:
-        if isinstance(middleware, ToolContextMiddleware):
-            middleware._ledger.clear()
-
-
 async def call(server, tool: str, params: dict | None = None):
-    _new_session(server)
     async with Client(server) as client:
         # The platform door attaches the approval reference a destructive tool
         # needs; the connector's own confirmation flow is what these tests drive.
