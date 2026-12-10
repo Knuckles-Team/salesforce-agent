@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: salesforce-agent connector
+Part: conn.business.salesforce-agent — salesforce-agent
 
 Code: ../../salesforce_agent/__init__.py
 

@@ -9,6 +9,7 @@ The `salesforce-mcp` server serves its packaged skills, prompts and ontology to 
 ## Delivery mapping
 
 Component: salesforce-agent connector
+Part: conn.business.salesforce-agent — salesforce-agent
 
 Code: ../../salesforce_agent/__init__.py
 
