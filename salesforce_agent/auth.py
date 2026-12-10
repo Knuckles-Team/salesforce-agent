@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING
 
 import httpx
 from scion_sdk.config import setting
-from scion_sdk.httpsupport import REDACTED, redact_text
+from scion_sdk.httpsupport import redact_text
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
 from scion_sdk.utilities import to_boolean

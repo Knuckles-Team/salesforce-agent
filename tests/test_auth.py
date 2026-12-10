@@ -2,11 +2,11 @@
 
 import httpx
 import pytest
+from scion_sdk.httpsupport import REDACTED
 
 from salesforce_agent.auth import (
     JWT_GRANT_TYPE,
     PRODUCTION_LOGIN_URL,
-    REDACTED,
     SANDBOX_LOGIN_URL,
     SalesforceAuth,
     SalesforceConfig,
