@@ -245,7 +245,7 @@ class SalesforceAuth:
                 data["client_secret"] = self.config.client_secret
         elif flow == "jwt_bearer":
             data = {"grant_type": JWT_GRANT_TYPE, "assertion": self._jwt_assertion()}
-        else:  # pragma: no cover - guarded by token()
+        else:  # guarded by token()
             raise SalesforceAuthError(f"Auth flow {flow!r} cannot fetch tokens.")
 
         response = self._http.post(self.config.token_url, data=data)
@@ -294,7 +294,7 @@ class SalesforceAuth:
         try:
             from cryptography.hazmat.primitives import hashes, serialization
             from cryptography.hazmat.primitives.asymmetric import padding, rsa
-        except ImportError as exc:  # pragma: no cover - environment dependent
+        except ImportError as exc:  # environment dependent
             raise SalesforceAuthError(
                 "The JWT bearer flow needs the 'cryptography' package: "
                 "pip install salesforce-agent[jwt]"

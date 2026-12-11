@@ -191,8 +191,6 @@ class TestRefreshTokenFlow:
 class TestJwtBearerFlow:
     @pytest.fixture
     def rsa_pem(self) -> str:
-        cryptography = pytest.importorskip("cryptography")
-        del cryptography
         from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.asymmetric import rsa
 
