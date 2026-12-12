@@ -16,16 +16,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "specs" / "connector-content" / "tasks.md"
 MAPPINGS = ROOT / "salesforce_agent" / "ontology" / "mappings"
-ROW = "CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R003"
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R003")
 def test_covers_service_source_is_mapped() -> None:
     """The blocked register lists ``coversService`` with its reason."""
     entries = [
         line
         for line in TASKS.read_text(encoding="utf-8").splitlines()
-        if ROW in line
+        if "CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R003" in line
     ]
     assert len(entries) == 1, "the register keeps exactly one entry for the row"
     entry = entries[0]
@@ -38,7 +37,7 @@ def test_covers_service_source_is_mapped() -> None:
     )
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R003")
 def test_no_mapping_invents_the_source_until_named() -> None:
     """Until the operator names the field, no mapping declares ``coversService``."""
     declared = [
