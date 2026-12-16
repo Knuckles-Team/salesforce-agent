@@ -1,0 +1,32 @@
+{
+  "topic": "salesforce-agent — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Salesforce API doc URL cited in the docstring."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "salesforce-agent serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "One typed tool per Salesforce operation, plus the knowledge-graph ingest tool."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Operation tools are named salesforce_<resource>_<operation> and take typed arguments; no tool takes an action."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "See .env.example for the full annotated list."
+    }
+  ]
+}
