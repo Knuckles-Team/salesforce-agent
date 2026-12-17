@@ -9,6 +9,9 @@ Governing spec: [spec.md](spec.md).
 | T-003 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_access_contracts.py::test_contract_class_and_soql_contract` (planned) | Test: `tests/test_access_contracts.py::test_contract_class_and_soql_contract` (L2) runs the connector ontology certification. |
 | T-004 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R004` | `tests/test_salesforce_mcp_validation.py::TestDestructiveGatingThroughTools::test_declared_operations_are_destructive_tools_that_ask_first` | Each of the four served tools has `destructiveHint` true and a `confirm` argument and none has `allow_destructive`; a call without `confirm` sends no request. |
 | T-005 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-006 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `salesforce-crm-data-steward` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `salesforce-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `salesforce-sales-analyst` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

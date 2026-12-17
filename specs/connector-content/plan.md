@@ -65,6 +65,9 @@ None. The constitution check passed.
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R001`: `salesforce-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `salesforce_agent:connector` (`salesforce_agent/__init__.py:11`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R002`: arbora `fleet.call` reaches the existing SOQL tool of `salesforce_agent/mcp_server.py`; the ontology loader reads `salesforce_agent/ontology/` at server start (`salesforce_agent/__init__.py`).
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R005`: the ontology loader reads `salesforce_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+- `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-crm-data-steward.json` served by the SDK from the package.
+- `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-operator.json` served by the SDK from the package.
+- `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-sales-analyst.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

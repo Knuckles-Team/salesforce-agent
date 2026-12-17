@@ -58,6 +58,9 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-002**: Default content. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-003**: Declare the Contract class and an SOQL access contract. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R002`.
 - **FR-004**: The pack extends only the core ontology. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R005`.
+- **FR-005**: CRM data steward agent: keep CRM records correct and complete through verified, auditable writes. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Salesforce operator agent. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`.
+- **FR-007**: Sales analyst agent. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
@@ -65,6 +68,9 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-002**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-003**: Test: `tests/test_access_contracts.py::test_contract_class_and_soql_contract` (L2) runs the connector ontology certification. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R002`.
 - **SC-004**: The served Turtle declares none of the listed core terms. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R005`.
+- **SC-005**: The prompt `salesforce-crm-data-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `salesforce-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`.
+- **SC-007**: The prompt `salesforce-sales-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -83,3 +89,6 @@ Searched `specs/` of `salesforce-agent` with `git grep` for the terms of this sp
 | FR-002 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-002 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-003 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-003 | tests/test_access_contracts.py::test_contract_class_and_soql_contract |
 | FR-004 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R005` | plan.md Production caller chain | T-005 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-005 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
