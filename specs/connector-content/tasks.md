@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T008 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008 CRM data steward agent: keep CRM records correct and complete through verified, auditable writes.
 - [ ] T009 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009 Salesforce operator agent.
 - [ ] T010 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010 Sales analyst agent.
+- [ ] T011 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011 Every prompt states what it changes and waits for approval on each destructive tool it names.

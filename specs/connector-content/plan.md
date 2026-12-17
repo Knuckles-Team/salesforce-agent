@@ -68,6 +68,7 @@ None. The constitution check passed.
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-crm-data-steward.json` served by the SDK from the package.
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-operator.json` served by the SDK from the package.
 - `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `salesforce_agent/prompts/salesforce-sales-analyst.json` served by the SDK from the package.
+- `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011`: MCP `prompts/list` reaches the prompts under `salesforce_agent/prompts/`; the destructive declaration of each served tool is what the caller's approval rules read before a call.
 
 ## Cross-repo seams
 
