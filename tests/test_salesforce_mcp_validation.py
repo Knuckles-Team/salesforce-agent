@@ -139,7 +139,7 @@ class TestRecordTools:
         created = await call(
             server,
             "salesforce_records_create",
-            {"sobject": "Account", "data": {"Name": "Acme"}},
+            {"sobject": "Account", "data": {"Name": "Acme"}, "confirm": True},
         )
         assert created["id"] == "001NEW"
         fetched = await call(
@@ -158,6 +158,7 @@ class TestRecordTools:
                 "external_id_field": "External_Id__c",
                 "external_id": "X-1",
                 "data": {"Name": "Acme"},
+                "confirm": True,
             },
         )
         assert result["created"] is True
@@ -184,7 +185,10 @@ class TestRecordTools:
         result = await call(
             server,
             "salesforce_records_collections_create",
-            {"records": [{"attributes": {"type": "Account"}, "Name": "Acme"}]},
+            {
+                "records": [{"attributes": {"type": "Account"}, "Name": "Acme"}],
+                "confirm": True,
+            },
         )
         assert result[0]["success"] is True
 
@@ -211,6 +215,13 @@ class TestDestructiveGatingThroughTools:
             "salesforce_records_collections_delete",
             "salesforce_records_composite",
             "salesforce_bulk_create_ingest_job",
+            "salesforce_records_create",
+            "salesforce_records_update",
+            "salesforce_records_upsert",
+            "salesforce_records_collections_create",
+            "salesforce_records_collections_update",
+            "salesforce_bulk_close",
+            "salesforce_bulk_abort",
         }
         for name in declared:
             assert tools[name].annotations.destructive_hint is True, name
@@ -284,7 +295,9 @@ class TestBulkTools:
             "salesforce_bulk_upload",
             {"job_id": job["id"], "csv_data": "Name\nAcme"},
         )
-        closed = await call(server, "salesforce_bulk_close", {"job_id": job["id"]})
+        closed = await call(
+            server, "salesforce_bulk_close", {"job_id": job["id"], "confirm": True}
+        )
         assert closed["state"] == "JobComplete"
         results = await call(
             server,

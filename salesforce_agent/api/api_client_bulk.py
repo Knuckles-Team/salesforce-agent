@@ -80,12 +80,14 @@ class BulkClient:
             headers={"Content-Type": "text/csv", "Accept": "application/json"},
         )
 
+    @destructive_operation
     def close(self, job_id: str) -> dict[str, Any]:
         """Mark upload complete so Salesforce starts processing the job."""
         return self._client.request(
             "PATCH", f"{self._jobs_base}/{job_id}", json={"state": "UploadComplete"}
         )
 
+    @destructive_operation
     def abort(self, job_id: str) -> dict[str, Any]:
         """Abort a job that has not finished processing."""
         return self._client.request(

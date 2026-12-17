@@ -47,12 +47,14 @@ class RecordsClient:
             params=params,
         )
 
+    @destructive_operation
     def create(self, sobject: str, data: dict[str, Any]) -> dict[str, Any]:
         """Create a record; returns ``{"id": ..., "success": true}``."""
         return self._client.request(
             "POST", f"{self._client.data_base}/sobjects/{sobject}", json=data
         )
 
+    @destructive_operation
     def update(
         self, sobject: str, record_id: str, data: dict[str, Any]
     ) -> dict[str, Any]:
@@ -63,6 +65,7 @@ class RecordsClient:
             json=data,
         )
 
+    @destructive_operation
     def upsert(
         self,
         sobject: str,
@@ -126,6 +129,7 @@ class RecordsClient:
                 f"records per call, got {count}."
             )
 
+    @destructive_operation
     def collections_create(
         self, records: list[dict[str, Any]], all_or_none: bool = False
     ) -> Any:
@@ -137,6 +141,7 @@ class RecordsClient:
             json={"allOrNone": all_or_none, "records": records},
         )
 
+    @destructive_operation
     def collections_update(
         self, records: list[dict[str, Any]], all_or_none: bool = False
     ) -> Any:

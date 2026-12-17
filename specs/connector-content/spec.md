@@ -61,6 +61,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-005**: CRM data steward agent: keep CRM records correct and complete through verified, auditable writes. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`.
 - **FR-006**: Salesforce operator agent. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`.
 - **FR-007**: Sales analyst agent. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`.
+- **FR-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
@@ -71,6 +72,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-005**: The prompt `salesforce-crm-data-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008`.
 - **SC-006**: The prompt `salesforce-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009`.
 - **SC-007**: The prompt `salesforce-sales-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010`.
+- **SC-008**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
 
@@ -92,3 +94,4 @@ Searched `specs/` of `salesforce-agent` with `git grep` for the terms of this sp
 | FR-005 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011` | plan.md Production caller chain | T-009 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |
