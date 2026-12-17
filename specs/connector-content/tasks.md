@@ -16,4 +16,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T010 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R010 Sales analyst agent.
 - [ ] T011 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
 - [ ] T012 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R013 Every prompt states what it changes and waits for approval on each destructive tool it names.
-- [ ] T013 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R013 Every hand-written tool states its effect: read, write or destructive.
+- [ ] T013 [US1] CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R014 Every hand-written tool states its effect: read, write or destructive.

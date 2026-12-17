@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R013)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R011")]
+pytestmark = [pytest.mark.spec("CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R013")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "salesforce_agent" / "prompts"
 MARK = "Changes and approval:"
