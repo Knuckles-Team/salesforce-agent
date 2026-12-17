@@ -72,3 +72,32 @@ references only.
 5. Confirm traces arrive under the expected opaque tenant/run identifiers and
    contain no captured content.
 6. Record only sanitized pass/fail evidence and version identifiers.
+
+## Settings reference
+
+Every `SALESFORCE_*` setting read by the package, with its default. The
+authentication flows and which settings each requires are in the auth-flow
+matrix on the [Overview](overview.md) page.
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `SALESFORCE_INSTANCE_URL` | none | My Domain instance URL. Required for `client_credentials` and static tokens. |
+| `SALESFORCE_LOGIN_URL` | derived | Override the OAuth login host. Otherwise `https://login.salesforce.com`, or `https://test.salesforce.com` when `SALESFORCE_SANDBOX` is true. |
+| `SALESFORCE_SANDBOX` | `False` | Authenticate against a sandbox org. |
+| `SALESFORCE_API_VERSION` | `v62.0` | REST API version used in request paths. |
+| `SALESFORCE_AUTH_FLOW` | auto-detected | Pin one flow: `client_credentials`, `refresh_token`, `jwt_bearer` or `access_token`. |
+| `SALESFORCE_CLIENT_ID` / `SALESFORCE_CLIENT_SECRET` | none | Connected App consumer key and secret. |
+| `SALESFORCE_REFRESH_TOKEN` | none | Refresh-token flow credential. |
+| `SALESFORCE_JWT_SUBJECT`, `SALESFORCE_JWT_PRIVATE_KEY`, `SALESFORCE_JWT_PRIVATE_KEY_PATH`, `SALESFORCE_JWT_AUDIENCE` | none | JWT bearer flow: user, key (inline or file) and optional audience override. |
+| `SALESFORCE_ACCESS_TOKEN` | none | Static access token for testing or externally managed sessions. |
+| `SALESFORCE_TOKEN_TTL_SECONDS` | `1800` | Cache lifetime when the token response carries no `expires_in`. |
+| `SALESFORCE_TIMEOUT` | `30` | HTTP timeout in seconds. |
+| `SALESFORCE_TLS_PROFILE`, `SALESFORCE_TLS_PROFILE_REF` | system trust | Named outbound TLS policy; the reference supplies runtime-only trust material without storing machine-specific paths. |
+| `SALESFORCE_MAX_QUERY_RECORDS` | `2000` | Per-call cap on auto-paginated SOQL results. |
+| `SALESFORCE_BULK_RESULTS_MAX_BYTES` | `5000000` | Per-call cap on Bulk API 2.0 result downloads, in bytes. |
+| `SALESFORCE_REPORT_MAX_ROWS` | `2000` | Row note for synchronous reports (the platform caps detail rows at 2000). |
+
+Tokens are refreshed transparently and secrets are redacted from errors and
+logs. `.env.example` carries the full annotated list, including the transport
+(`HOST`, `PORT`, `TRANSPORT`), telemetry and authorization-middleware settings
+shared by every connector.
