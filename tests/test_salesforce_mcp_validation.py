@@ -7,6 +7,7 @@ import pytest
 from fastmcp import Client
 from scion_sdk.connector import build_server
 from scion_sdk.mcp.call_context import APPROVAL_META_KEY
+from scion_sdk.testing.approval import issue_approval
 
 import salesforce_agent.mcp.mcp_salesforce as tools_module
 import salesforce_agent.mcp_server as server_module
@@ -68,7 +69,7 @@ def _wire(monkeypatch, api):
 
 
 @pytest.fixture
-def server(fake, monkeypatch):
+def server(fake, monkeypatch, approval_verifier):
     api = make_api(fake)
     _wire(monkeypatch, api)
     yield _build()
@@ -76,12 +77,20 @@ def server(fake, monkeypatch):
 
 
 async def call(server, tool: str, params: dict | None = None):
+    """Call a tool; a destructive one carries the approval issued for this call.
+
+    The tests that use this helper need the ``approval_verifier`` fixture. The
+    approval is the SDK test verifier's reference bound to the tool, arguments
+    and caller; the connector's own confirmation flow is what they then drive.
+    """
+    params = params or {}
     async with Client(server) as client:
-        # The platform door attaches the approval reference a destructive tool
-        # needs; the connector's own confirmation flow is what these tests drive.
-        result = await client.call_tool(
-            tool, params or {}, meta={APPROVAL_META_KEY: "approval:test"}
-        )
+        listed = {t.name: t for t in await client.list_tools()}
+        annotations = listed[tool].annotations
+        meta = None
+        if annotations is not None and annotations.destructive_hint:
+            meta = {APPROVAL_META_KEY: issue_approval(tool, params)}
+        result = await client.call_tool(tool, params, meta=meta)
     if getattr(result, "data", None) is not None:
         return result.data
     return json.loads(result.content[0].text)
@@ -194,6 +203,7 @@ class TestRecordTools:
 
 
 @pytest.mark.concept("SFDC-1.3")
+@pytest.mark.spec("CONN-SALESFORCE-AGENT-CONNECTOR-CONTENT-R015")
 class TestDestructiveGatingThroughTools:
     async def test_delete_without_confirmation_is_refused(self, fake, server):
         result = await call(
@@ -249,6 +259,31 @@ class TestDestructiveGatingThroughTools:
                 await client.call_tool(
                     "salesforce_records_delete",
                     {"sobject": "Account", "record_id": "001A", "confirm": True},
+                )
+        assert fake.api_requests == []
+
+    async def test_every_destructive_tool_refuses_without_approval(self, fake, server):
+        async with Client(server) as client:
+            destructive = [
+                t.name
+                for t in await client.list_tools()
+                if t.annotations and t.annotations.destructive_hint
+            ]
+            assert destructive
+            for name in destructive:
+                with pytest.raises(Exception, match="approval_required"):
+                    await client.call_tool(name, {"confirm": True})
+        assert fake.api_requests == []
+
+    async def test_an_approval_is_bound_to_its_call(self, fake, server):
+        approved = {"sobject": "Account", "record_id": "001A", "confirm": True}
+        reference = issue_approval("salesforce_records_delete", approved)
+        async with Client(server) as client:
+            with pytest.raises(Exception, match="approval_unbound"):
+                await client.call_tool(
+                    "salesforce_records_delete",
+                    {**approved, "record_id": "001B"},
+                    meta={APPROVAL_META_KEY: reference},
                 )
         assert fake.api_requests == []
 
