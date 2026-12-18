@@ -1,17 +1,23 @@
-# salesforce-agent
+# Salesforce
 
-Salesforce **API + MCP Server + A2A Agent** for the Arbora ecosystem — a
-typed connector for the Salesforce REST, SOQL/SOSL, and Bulk API 2.0
-surface.
+Connects to Salesforce to query records with SOQL, read report and org details, and create, update or delete records in bulk.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `salesforce-agent`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/salesforce-agent)](https://pypi.org/project/salesforce-agent/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/salesforce-agent)](https://github.com/Knuckles-Team/salesforce-agent/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/salesforce-agent)
+- Which accounts were created last month?
+- What does the latest sales report show?
+- Which fields does the contact object have?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Salesforce tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install salesforce-agent
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `salesforce_bulk_abort`, `salesforce_bulk_close`, `salesforce_bulk_create_ingest_job`, `salesforce_bulk_delete_job`.
 
 ## Overview
 
