@@ -1,4 +1,7 @@
 # Salesforce Agent
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/salesforce--agent-blue)](https://knuckles-team.github.io/salesforce-agent/) [![Canopy](https://img.shields.io/badge/canopy-salesforce--agent-green)](https://knuckles-team.github.io/architecture/#repo=salesforce-agent) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## CLI or API | MCP | Agent
 
 ![PyPI - Version](https://img.shields.io/pypi/v/salesforce-agent)
